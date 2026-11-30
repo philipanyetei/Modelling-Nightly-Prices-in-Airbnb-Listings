@@ -3,6 +3,11 @@
 Predicting the nightly price of Airbnb listings across 100+ markets worldwide, using
 listing, host, review and location attributes.
 
+![Airbnb Nightly Prices dashboard](reports/figures/dashboard/00_overview.png)
+<p align="center"><sub><b>Airbnb Nightly Prices dashboard.</b> 208,856 listings across 108 markets, explored through
+live filters, headline KPIs, price-driver charts, model diagnostics and an interactive price estimator.
+See the <a href="#interactive-dashboard">dashboard tour</a> below.</sub></p>
+
 ## Dataset
 
 | File (in `data/raw/`) | Rows | Description |
@@ -47,7 +52,8 @@ Key observations from data understanding:
 │   ├── figures/        <- Charts (EDA + model evaluation)
 │   ├── tables/         <- Model comparison, feature importance, error by segment
 │   ├── predictions/    <- Validation predictions and submission.csv
-│   └── dashboard/      <- Dashboard files (Power BI / Tableau / Streamlit)
+│   ├── figures/dashboard/  <- Dashboard screenshots used in this README
+│   └── dashboard/      <- Streamlit dashboard (app.py)
 │
 ├── requirements.txt
 └── README.md
@@ -74,18 +80,100 @@ python -m src.models.train_model         # ~7 min
 python -m src.visualization.visualize
 ```
 
-### Dashboard
+## Interactive dashboard
 
-An interactive Streamlit dashboard sits in [reports/dashboard/app.py](reports/dashboard/app.py). It has
-filters by market, room type and guests, plus three tabs: **Explore prices**,
-**Model performance** and a **Price estimator** that uses the trained model. Run the pipeline
-above first, then:
+The Streamlit dashboard in [reports/dashboard/app.py](reports/dashboard/app.py) turns the analysis and
+the trained model into a tool for exploring prices. Run the pipeline above first, then:
 
 ```bash
-streamlit run reports/dashboard/app.py
+streamlit run reports/dashboard/app.py      # open http://localhost:8501
 ```
 
-and open http://localhost:8501.
+### Headline KPIs
+
+![Headline KPIs](reports/figures/dashboard/02_kpis.png)
+<p align="center"><sub><b>At a glance.</b> Listing count, markets covered, median nightly price and the model's live
+error (MAE / RMSE) for whatever selection is active. Every figure updates with the filters.</sub></p>
+
+### How are nightly prices distributed?
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<img src="reports/figures/dashboard/03_price_distribution.png" width="100%">
+<br><sub><b>Price distribution.</b> Prices are right-skewed: about a third of listings cost under 100 a night
+and half under 150. The 9% above 500 come largely from markets quoted in high-denomination currencies
+(THB, NOK, DKK).</sub>
+</td>
+<td width="50%" valign="top">
+<img src="reports/figures/dashboard/04_price_by_room_type.png" width="100%">
+<br><sub><b>Room type sets the price tier.</b> Hotel rooms (219) and entire homes (151) command the highest
+medians. A private room (79) costs about half an entire home, and shared rooms (44) sit at the bottom.</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<img src="reports/figures/dashboard/05_top_markets.png" width="100%">
+<br><sub><b>Where the listings are.</b> London (13,464), Paris (12,775) and Sicily (10,926) lead the
+108 markets. Coverage is uneven, so small markets give less reliable benchmarks.</sub>
+</td>
+<td width="50%" valign="top">
+<img src="reports/figures/dashboard/06_price_by_guests.png" width="100%">
+<br><sub><b>Capacity is the clearest lever.</b> The median price climbs steadily with guest capacity,
+from 60 for one guest to 474 for sixteen.</sub>
+<br><br>
+<img src="reports/figures/dashboard/07_price_by_distance.png" width="100%">
+<br><sub><b>Centrality alone doesn't drive price.</b> Within 30 km of a market's centre, median prices
+stay between 133 and 155. Which market a listing is in matters far more than how central it is.</sub>
+</td>
+</tr>
+</table>
+
+### How well does the model predict price?
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<img src="reports/figures/dashboard/08_model_comparison.png" width="100%">
+<br><sub><b>Model vs benchmark.</b> Gradient boosting cuts validation RMSE by a third compared with
+the median price for each city and room type (100.1 vs 149.9) and lifts R² from 0.42 to 0.74.</sub>
+</td>
+<td width="50%" valign="top">
+<img src="reports/figures/dashboard/09_feature_importance.png" width="100%">
+<br><sub><b>What the model relies on.</b> City dominates because it captures both currency and market price
+level. Capacity, property type, distance from centre, bathrooms and amenities follow.</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<img src="reports/figures/dashboard/10_predicted_vs_actual.png" width="100%">
+<br><sub><b>Predicted vs actual (41,772 hold-out listings).</b> Predictions cluster tightly along the diagonal
+for typical prices. The model tends to under-predict the most expensive listings.</sub>
+</td>
+<td width="50%" valign="top">
+<img src="reports/figures/dashboard/11_error_by_room_type.png" width="100%">
+<br><sub><b>Where the model struggles.</b> Hotel rooms are the hardest segment (MAE 108): they are the
+smallest group and have the widest price spread. Private rooms are the easiest (MAE 48).</sub>
+</td>
+</tr>
+</table>
+
+### Explore and estimate
+
+<table>
+<tr>
+<td width="22%" valign="top">
+<img src="reports/figures/dashboard/01_filters.png" width="100%">
+<br><sub><b>Filters.</b> Narrow every view by market, room type and guest capacity.</sub>
+</td>
+<td width="78%" valign="top">
+<img src="reports/figures/dashboard/12_price_estimator.png" width="100%">
+<br><sub><b>Price estimator.</b> Pick a market, room type, size and distance to get the model's nightly
+price estimate. It's shown next to the local median and the number of comparable listings,
+e.g. 161 for a 2-guest, 1-bedroom London home against a local median of 172.</sub>
+</td>
+</tr>
+</table>
 
 ## Methodology (CRISP-DM)
 
