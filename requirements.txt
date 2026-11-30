@@ -1,0 +1,9 @@
+pandas>=2.2,<3   # pandas 3 DLLs are blocked by Windows Smart App Control on this machine
+numpy
+pyarrow
+scikit-learn>=1.4
+matplotlib
+joblib
+jupyter
+streamlit
+plotly
