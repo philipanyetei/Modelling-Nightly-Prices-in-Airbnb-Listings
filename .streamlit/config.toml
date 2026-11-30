@@ -1,0 +1,7 @@
+[theme]
+# Colours from the dashboard design template (see reports/dashboard/app.py)
+base = "light"
+primaryColor = "#9eacdb"
+backgroundColor = "#061953"
+secondaryBackgroundColor = "#e6eeff"
+textColor = "#061953"
