@@ -212,10 +212,3 @@ Validation set (41,772 listings):
 ![Model comparison](reports/figures/04_model_comparison.png)
 ![Feature importance](reports/figures/05_feature_importance_top20.png)
 ![Predicted vs actual](reports/figures/06_predicted_vs_actual.png)
-
-## Next steps
-
-- Convert prices to a single currency (`data/external/` exchange rates) for cross-market analysis
-- Hyper-parameter tuning with k-fold cross-validation
-- Text features from `name`/`description` (e.g. TF-IDF keywords such as "luxury", "villa")
-- Dashboard of price drivers by market in `reports/dashboard/`
