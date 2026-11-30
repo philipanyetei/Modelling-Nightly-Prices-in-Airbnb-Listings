@@ -1,27 +1,20 @@
-# Python virtual environment
-.venv/
-venv/
-.env
-
 # Data – keep folder structure, not the (large / licensed) files
-data/*.csv
 data/raw/*
 data/external/*
 data/interim/*
 data/processed/*
 !data/**/.gitkeep
-rental price/*.csv
-
-# Regenerable cleaned-data parquet (rebuild via src/01_clean.py)
-outputs/cleaned/
 
 # Trained models (regenerate with src/models/train_model.py)
 models/*
 !models/.gitkeep
 
-# Python cache
+# Python
 __pycache__/
 *.py[cod]
+.venv/
+venv/
+.env
 
 # Jupyter
 .ipynb_checkpoints/
